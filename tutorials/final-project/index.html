@@ -18,18 +18,20 @@
     <div id="start" class="screen on">
         <h1>Dining Hall Simulator</h1>
         <p>How do you feel?</p>
-        <button class="mode" data-mode="tired">Tired</button>
-        <button class="mode" data-mode="rested">Well Rested</button>
+        <button class="mode" data-mode="rested">Well Rested [Medium]</button>
+        <button class="mode" data-mode="tired">Tired [Hard]</button>
     </div>
 
     <!-- the grid game: walking + grabbing ingredients -->
     <div id="dodge" class="screen">
         <h2 id="dodgeTitle"></h2>
         <div id="dodgeRow">
-            <div id="board"></div>
+            <div>
+                <div id="board"></div>
+                <div id="dodgeMsg"></div>
+            </div>
             <div id="order"></div>
         </div>
-        <div id="dodgeMsg"></div>
     </div>
 
     <!-- card swipe -->
@@ -61,6 +63,8 @@
             <!-- your own dial and needle drawings -->
             <div id="dialPic"></div>
             <div id="needlePic"></div>
+            <!-- the arrow that points at the zone you need to hit -->
+            <div id="arrow"></div>
         </div>
         <small>click/tap</small>
         <div id="skillMsg"></div>
@@ -78,6 +82,8 @@
         </a-scene>
         <div id="want"></div>
         <div id="menu"></div>
+        <!-- gray cover with the hint, goes away when you click -->
+        <div id="lookHint">Click and drag<br>to look around</div>
         <div id="pics"></div>
     </div>
 

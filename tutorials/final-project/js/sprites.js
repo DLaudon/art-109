@@ -7,10 +7,12 @@ const IMAGES = {
     // "box": "images/box.png",
     // "person": "images/person.png",
     // "player": "images/player.png",
-    // "table": "images/table.png",
+    "table": "images/table.png",
 
     // --- skill check: the big guy who runs across (uses the person if left out) ---
     // "runner": "images/runner.png",
+    // animated version: 8 frames side by side in one picture. if this line is on, it is used instead of "runner"
+    "runner frames": "images/runner-frames.png",
 
     // --- skill check: the dial (one drawing for each spot the hit zone can be in) and the needle ---
     "dial top right": "images/dial-top-right.png",
@@ -18,6 +20,7 @@ const IMAGES = {
     "dial bottom left": "images/dial-bottom-left.png",
     "dial top left": "images/dial-top-left.png",
     "needle": "images/needle.png",
+    "arrow": "images/arrow.png",   // the arrow that points at the zone (drawn pointing right)
 
     // --- card swipe ---
     "card": "images/card.png",
@@ -32,34 +35,34 @@ const IMAGES = {
     // "Sweets station": "images/station-sweets.png",
 
     // --- food: Flame ---
-    // "Chicken": "images/chicken.png",
-    // "Tofu": "images/tofu.png",
-    // "Pork": "images/pork.png",
-    // "Cheese": "images/cheese.png",
-    // "Lettuce": "images/lettuce.png",
+    "Chicken": "images/chicken.png",
+    "Tofu": "images/tofu.png",
+    "Pork": "images/pork.png",
+    "Cheese": "images/cheese.png",
+    "Lettuce": "images/lettuce.png",
     "Brown beans": "images/brown-beans.png",
     "Black beans": "images/black-beans.png",
-    // "Guacamole": "images/guacamole.png",
-    // "Jalapeños": "images/jalapenos.png",
-    // "Green sauce": "images/green-sauce.png",
-    // "Red sauce": "images/red-sauce.png",
-    // "Rice": "images/rice.png",
-    // "Tortilla chips": "images/tortilla-chips.png",
+    "Guacamole": "images/guacamole.png",
+    "Jalapeños": "images/jalapenos.png",
+    "Green sauce": "images/green-sauce.png",
+    "Red sauce": "images/red-sauce.png",
+    "Rice": "images/rice.png",
+    "Tortilla chips": "images/tortilla-chips.png",
 
     // --- food: Global Kitchen (Rice is shared with Flame) ---
-    // "Noodles": "images/noodles.png",
-    // "Chicken curry": "images/chicken-curry.png",
-    // "Soup": "images/soup.png",
-    // "Bread": "images/bread.png",
-    // "Beef": "images/beef.png",
+    "Noodles": "images/spaghetti.png",         // same drawing as the spaghetti
+    "Chicken curry": "images/chicken-curry.png",
+    "Soup": "images/soup.png",
+    "Bread": "images/bread.png",
+    "Beef": "images/beef.png",
 
     // --- food: Flour + Sauce ---
-    // "Spaghetti": "images/spaghetti.png",
-    // "Whole grain penne": "images/whole-grain-penne.png",
-    // "Marinara": "images/marinara.png",
-    // "Alfredo": "images/alfredo.png",
-    // "Cheese pizza": "images/cheese-pizza.png",
-    // "Pepperoni pizza": "images/pepperoni-pizza.png",
+    "Spaghetti": "images/spaghetti.png",
+    "Whole grain penne": "images/whole-grain-penne.png",
+    "Marinara": "images/red-sauce.png",        // same drawing as the red sauce
+    "Alfredo": "images/plain-yogurt.png",      // same drawing as the plain yogurt
+    "Cheese pizza": "images/cheese-pizza.png",
+    "Pepperoni pizza": "images/pepperoni-pizza.png",
 
     // --- food: Yogurt ---
     "Plain yogurt": "images/plain-yogurt.png",

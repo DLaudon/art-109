@@ -5,6 +5,7 @@ const scene = document.querySelector("a-scene");
 const want = document.getElementById("want");
 const menu = document.getElementById("menu");
 const pics = document.getElementById("pics");
+const lookHint = document.getElementById("lookHint");
 
 const STATION_DISTANCE = 5;   // how far the stations are from you
 const STATION_SIZE = 3;       // width and height of each station picture
@@ -60,7 +61,8 @@ function playHall(done) {
     hallDone = done;
     hallOn = true;
     menu.classList.remove("on");
-    want.innerHTML = "You want: <b>" + order.name + "</b><br><small>drag to look around, click/tap a station</small>";
+    lookHint.classList.add("on");
+    want.innerHTML = "<div class='find'>Find It</div><div class='findLine'></div>You want: <b>" + order.name + "</b><br><small>click/tap a station</small>";
 }
 
 function pickStation(station) {
@@ -80,6 +82,9 @@ function pickStation(station) {
     menu.classList.add("on");
     menuTime = performance.now();
 }
+
+// the gray "click and drag to look around" cover goes away when you click it
+lookHint.addEventListener("click", () => lookHint.classList.remove("on"));
 
 // close the menu (the short wait stops the same tap from closing it right away)
 menu.addEventListener("click", () => {

@@ -92,9 +92,15 @@ h2 {
 
 /* ---------- grid game ---------- */
 
+/* the grid games sit near the top of the screen instead of the middle */
+#dodge {
+    justify-content: flex-start;
+    padding-top: 8vh;
+}
+
 #dodgeRow {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 30px;
 }
 
@@ -140,24 +146,48 @@ h2 {
     overflow-wrap: anywhere;
 }
 
+/* the "You need" box: a rounded box with a 2 x 2 grid of foods, the same size for every order.
+   --pic is how big each food picture is, and everything else in the box is sized from it */
 #order {
-    font-size: 16px;
-    line-height: 1.6;
+    --pic: 11vh;
+    display: grid;
+    grid-template-columns: repeat(2, calc(var(--pic) * 1.25));
+    padding: 6px;
+    border: 3px solid #000;
+    border-radius: 16px;
+    text-align: center;
+    font-size: calc(var(--pic) * 0.17);
+    line-height: 1.2;
 }
 
 #order:empty {
     display: none;
 }
 
-#order .got {
+/* "You need:" goes across the top of both columns */
+#order b {
+    grid-column: 1 / 3;
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 18px;
+}
+
+/* one slot per food. every slot is the same size, even the empty ones */
+.need {
+    height: calc(var(--pic) * 1.66);
+    overflow: hidden;
+}
+
+.need.got {
+    opacity: 0.35;
     text-decoration: line-through;
 }
 
 .mini {
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    vertical-align: middle;
+    display: block;
+    width: var(--pic);
+    height: var(--pic);
+    margin: 0 auto 2px;
 }
 
 #dodgeMsg,
@@ -167,6 +197,25 @@ h2 {
     height: 20px;
     text-align: center;
     font-size: 14px;
+}
+
+/* under the grid: the arrows + "press to start", then what just happened */
+#dodgeMsg {
+    height: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 24px;
+}
+
+/* the left and right arrows above "press to start" */
+#dodgeMsg .arrows {
+    font-size: 34px;
+}
+
+#swipeMsg {
+    height: 28px;
+    font-size: 22px;
+    font-weight: bold;
 }
 
 /* ---------- card swipe ---------- */
@@ -321,6 +370,17 @@ h2 {
     display: none;
 }
 
+/* the arrow that points at the zone. js/skill.js moves it next to the zone.
+   the picture below is the built-in arrow, used when there is no "arrow" drawing */
+#arrow {
+    position: absolute;
+    aspect-ratio: 2 / 1;   /* the width comes from ARROW_WIDTH in js/skill.js */
+    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath d='M0 10h33V3l19 11-19 11v-7H0z'/%3E%3C/svg%3E");
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
 #dialBox.drawn #dialPic,
 #dialBox.drawn #needlePic {
     display: block;
@@ -350,6 +410,31 @@ h2 {
     }
 }
 
+/* animated runner: the picture is a strip of 8 frames side by side.
+   the box only shows one frame at a time, and the strip keeps sliding one frame over while he crosses.
+   0.6s = how long he takes to cross, 0.48s = how long one loop of the 8 frames takes (60ms a frame),
+   0.06s = a short wait so frame 1 is the one showing as he comes on screen.
+   if you change the number of frames, change the three 8s: 800% here, steps(8), and -560vh (8 x 70vh) */
+#runner.animated {
+    background-size: 800% 100%;
+    background-position: 0 0;
+    image-rendering: auto;
+}
+
+#runner.animated.run {
+    animation: cross 0.6s linear, frames 0.48s steps(8) 0.06s infinite;
+}
+
+@keyframes frames {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -560vh;
+    }
+}
+
 /* ---------- dining hall ---------- */
 
 #hall,
@@ -374,6 +459,39 @@ h2 {
     pointer-events: none;
 }
 
+#want .find {
+    font-size: 38px;
+    font-weight: bold;
+    line-height: 30px;   /* tight, so the space above and below the line can be made equal */
+}
+
+/* the thin line under "Find It", with the same space above it and below it */
+#want .findLine {
+    width: 170px;
+    height: 2px;
+    margin: 11px auto 11px;
+    background: #000;
+}
+
+/* gray cover over the hall with the "click and drag" hint */
+#lookHint {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(150, 150, 150, 0.93);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: min(9vw, 44px);
+    font-weight: bold;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+#lookHint.on {
+    display: flex;
+}
+
 #menu {
     display: none;
     position: absolute;
@@ -395,15 +513,23 @@ h2 {
     display: none;
 }
 
-/* phone: order list goes above the grid */
+/* phone: everything a little smaller so the grid and the "You need" box fit side by side */
 @media (max-width: 600px) {
     #dodgeRow {
-        flex-direction: column-reverse;
-        gap: 10px;
+        gap: 8px;
+    }
+
+    #board {
+        --cell: min(18vw, 9vh);
     }
 
     #order {
-        font-size: 13px;
-        line-height: 1.3;
+        --pic: 14vw;
+    }
+
+    /* smaller dial so the big arrow has room beside it */
+    #dialBox {
+        width: 44vw;
+        height: 44vw;
     }
 }

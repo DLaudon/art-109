@@ -7,10 +7,17 @@ const zoneInside = document.getElementById("zoneInside");
 const dialBox = document.getElementById("dialBox");
 const dialPic = document.getElementById("dialPic");
 const needlePic = document.getElementById("needlePic");
+const arrow = document.getElementById("arrow");
 const skillMsg = document.getElementById("skillMsg");
 const runner = document.getElementById("runner");
 
-runner.style.backgroundImage = art("runner") || art("person", PERSON);
+// the guy who runs across: the animated strip of frames if there is one, otherwise a single picture
+if (art("runner frames")) {
+    runner.style.backgroundImage = art("runner frames");
+    runner.classList.add("animated");
+} else {
+    runner.style.backgroundImage = art("runner") || art("person", PERSON);
+}
 
 // YOUR DIAL DRAWINGS
 // one drawing for each spot the hit zone can be in. from/to = where the zone is in that drawing,
@@ -28,6 +35,32 @@ const drawnDial = art("needle") !== null && DIALS.every(dial => art(dial.name) !
 if (drawnDial) {
     dialBox.classList.add("drawn");
     needlePic.style.backgroundImage = art("needle");
+}
+
+// THE ARROW that points at the zone. it uses your drawing if "arrow" is in IMAGES.
+// your drawing points right, and the game flips it when it has to point left.
+if (art("arrow")) arrow.style.backgroundImage = art("arrow");
+const ARROW_WIDTH = 65;     // how wide the arrow is, in % of the dial
+const ARROW_GAP = 9;        // how far the point of the arrow stays from the zone, in % of the dial
+const ARROW_TIP = 0.81;     // where the point of the arrow is across the drawing (0 = left edge, 1 = right edge)
+arrow.style.width = ARROW_WIDTH + "%";
+
+// puts the arrow beside the dial, level with the zone and pointing at it.
+// zoneMiddle = the middle of the zone in degrees going clockwise from the top
+function pointArrow(zoneMiddle) {
+    const rad = zoneMiddle * Math.PI / 180;
+    const x = 50 + 48 * Math.sin(rad);   // the outside edge of the zone, in % of the dial
+    const y = 50 - 48 * Math.cos(rad);
+    const onRight = Math.sin(rad) >= 0;  // zone on the right half = arrow sits on the right and points left
+    const tip = onRight ? x + ARROW_GAP : x - ARROW_GAP;   // keep the point away from the zone
+    arrow.style.top = y + "%";
+    if (onRight) {
+        arrow.style.left = (tip - ARROW_WIDTH * (1 - ARROW_TIP)) + "%";
+        arrow.style.transform = "translateY(-50%) scaleX(-1)";
+    } else {
+        arrow.style.left = (tip - ARROW_WIDTH * ARROW_TIP) + "%";
+        arrow.style.transform = "translateY(-50%)";
+    }
 }
 
 let skillOn = false, skillDone, skillStart, skillFrame;
@@ -57,6 +90,7 @@ function playSkill(done) {
         dialPic.style.backgroundImage = art(dial.name);
         zoneSize = dial.to - dial.from;
         needleFrom = dial.from - zoneStart;
+        pointArrow((dial.from + dial.to) / 2);
     } else {
         // code-drawn dial: the needle starts at the top and the zone gets drawn where it needs to be
         zoneSize = SKILL_ZONE;
@@ -64,15 +98,16 @@ function playSkill(done) {
         const arc = `M ${dialPoint(zoneStart)} A 50 50 0 0 1 ${dialPoint(zoneStart + zoneSize)}`;
         zone.setAttribute("d", arc);
         zoneInside.setAttribute("d", arc);
+        pointArrow(zoneStart + zoneSize / 2);
     }
     turnNeedle(0);
 
-    // short pause so you can see where the zone is
+    // pause so you can see where the zone is (longer in well rested mode)
     later(() => {
         skillOn = true;
         skillStart = performance.now();
         spin();
-    }, 700);
+    }, mode.skillWait);
 }
 
 // how far the needle has turned since it started, in degrees

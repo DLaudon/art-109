@@ -4,9 +4,10 @@
 //   tick3    = walk to the dining hall (3 wide)
 //   tick2    = the 2 wide grids (walk to a station, dessert order)
 //   tickMain = grabbing your main food (slower because there are more foods to read)
+//   skillWait = how long the skill check sits still before the needle starts moving (ms)
 const MODES = {
-    tired: { energy: 6, tick3: 250, tick2: 300, tickMain: 340 },
-    rested: { energy: 10, tick3: 360, tick2: 360, tickMain: 480 }
+    tired: { energy: 6, tick3: 250, tick2: 300, tickMain: 340, skillWait: 700 },
+    rested: { energy: 10, tick3: 360, tick2: 360, tickMain: 480, skillWait: 1700 }
 };
 
 const SWITCH_CHANCE = 0.8;     // 2 wide grids: how often the next thing comes down the other side (0.5 = random)
@@ -14,6 +15,7 @@ const DOUBLE_CHANCE = 0.35;    // 3 wide grids: how often 2 things come in the s
 
 const HALL_PEOPLE = 10;        // people to dodge on the way to the dining hall
 const STATION_OBSTACLES = 8;   // people + tables on the way to a station
+const WALK_DONE_PAUSE = 2000;  // how long "Made it" stays on screen after a walk (ms)
 
 const SWIPE_MIN = 300;         // a good card swipe takes at least this long (ms)
 const SWIPE_MAX = 900;         // ...and at most this long

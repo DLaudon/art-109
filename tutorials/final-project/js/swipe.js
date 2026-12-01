@@ -29,7 +29,7 @@ function playSwipe(done) {
     card.style.left = "0px";
     ledRed.classList.remove("on");
     ledGreen.classList.remove("on");
-    swipeMsg.textContent = "drag the card across";
+    swipeMsg.textContent = "Drag the card across";
 }
 
 card.addEventListener("pointerdown", e => {

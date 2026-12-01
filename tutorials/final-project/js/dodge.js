@@ -34,7 +34,7 @@ function playDodge(opt, done) {
     dodgeOn = true;
     dodgeRunning = false;
     dodgeTitle.textContent = opt.title;
-    dodgeMsg.innerHTML = "&larr; &rarr; or tap a side to move";
+    dodgeMsg.innerHTML = "<span class='arrows'>&larr; &rarr;</span><br>press to start";
 
     board.style.gridTemplateColumns = `repeat(${cols}, var(--cell))`;
     board.innerHTML = "";
@@ -135,15 +135,21 @@ function drawBoard() {
     });
 }
 
-// the "sprite = name" list of what you need to grab
+// the most foods any order can have. the "You need" box always has this many slots,
+// so it is the same size for every order
+const MOST_NEEDED = Math.max(...STATIONS.map(station => station.pick));
+
+// the "You need" box: a 2 x 2 grid with a big picture and the name for each food you have to grab
 function drawOrder() {
     let html = "";
     if (catching) {
         html = "<b>You need:</b>";
-        needList.forEach(thing => {
-            const sprite = thing.art ? `<span class="mini" style="background-image:${thing.art}"></span> = ` : "";
-            html += `<div class="${thing.got ? "got" : ""}">${sprite}${thing.name}</div>`;
-        });
+        for (let i = 0; i < MOST_NEEDED; i++) {
+            const thing = needList[i];
+            if (!thing) { html += `<div class="need"></div>`; continue; }   // empty slot
+            const pic = thing.art ? `<span class="mini" style="background-image:${thing.art}"></span>` : "";
+            html += `<div class="need ${thing.got ? "got" : ""}">${pic}${thing.name}</div>`;
+        }
     }
     orderBox.innerHTML = html;
 }
@@ -153,7 +159,7 @@ function finishDodge() {
     dodgeOn = false;
     if (!catching) dodgeMsg.textContent = "Made it";
     else if (needList.every(thing => thing.got)) dodgeMsg.textContent = "Order up!";
-    later(dodgeDone, 800);
+    later(dodgeDone, catching ? 800 : WALK_DONE_PAUSE);
 }
 
 function move(dir) {
