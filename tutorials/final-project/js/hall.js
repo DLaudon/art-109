@@ -1,39 +1,22 @@
-// Inside the dining hall (A-Frame). The stations sit in a circle around you.
-// Drag to look around, click/tap the station you think has your food.
+// dining hall (A-Frame)
 
+const hall = document.getElementById("hall");
 const scene = document.querySelector("a-scene");
 const want = document.getElementById("want");
 const menu = document.getElementById("menu");
 const pics = document.getElementById("pics");
 const lookHint = document.getElementById("lookHint");
 
-const STATION_DISTANCE = 5;   // how far the stations are from you
-const STATION_SIZE = 3;       // width and height of each station picture
+const STATION_DISTANCE = 5;
+const STATION_SIZE = 3;
 
-let hallOn = false, hallDone, dragAmount = 0, menuTime = 0;
+let hallOn = false, hallDone, dragAmount = 0, menuTime = 0, lastX, lastY;
 
-// placeholder picture: a box with the station name in it
-function placeholder(name) {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 256;
-    const pen = canvas.getContext("2d");
-    pen.fillStyle = "#fff";
-    pen.fillRect(0, 0, 256, 256);
-    pen.lineWidth = 8;
-    pen.strokeRect(4, 4, 248, 248);
-    pen.fillStyle = "#000";
-    pen.font = "bold 30px monospace";
-    pen.textAlign = "center";
-    const words = name.split(" ");
-    words.forEach((word, i) => pen.fillText(word, 128, 138 + (i - (words.length - 1) / 2) * 36));
-    return canvas.toDataURL();
-}
-
-// put each station in the circle once its picture has loaded
+// add stations in a circle
 STATIONS.forEach((station, i) => {
-    const pic = new Image();
-    pic.id = "stationPic" + i;
-    pic.onload = () => {
+    const img = new Image();
+    img.id = "stationPic" + i;
+    img.onload = () => {
         const angle = i * 360 / STATIONS.length;
         const rad = angle * Math.PI / 180;
         const x = STATION_DISTANCE * Math.sin(rad), z = -STATION_DISTANCE * Math.cos(rad);
@@ -46,15 +29,17 @@ STATIONS.forEach((station, i) => {
         el.setAttribute("height", STATION_SIZE);
         el.classList.add("station");
 
+        // hover + click
         el.addEventListener("mouseenter", () => el.setAttribute("scale", "1.1 1.1 1.1"));
         el.addEventListener("mouseleave", () => el.setAttribute("scale", "1 1 1"));
         el.addEventListener("click", () => pickStation(station));
         scene.appendChild(el);
     };
-    pic.src = IMAGES[station.name + " station"] || placeholder(station.name);
-    pics.appendChild(pic);
+    img.src = IMAGES[station.name + " station"];
+    pics.appendChild(img);
 });
 
+// start
 function playHall(done) {
     show("hall");
     scene.resize();
@@ -65,9 +50,11 @@ function playHall(done) {
     want.innerHTML = "<div class='find'>Find It</div><div class='findLine'></div>You want: <b>" + order.name + "</b><br><small>click/tap a station</small>";
 }
 
+// pick station
 function pickStation(station) {
-    if (!hallOn || dragAmount > 10) return;   // dragging to look around is not a pick
+    if (!hallOn || dragAmount > 10) return;   // ignore drags
 
+    // right
     if (station === order.station) {
         hallOn = false;
         want.innerHTML = "<b>" + station.name + "</b> has it!";
@@ -75,7 +62,7 @@ function pickStation(station) {
         return;
     }
 
-    // wrong station: lose energy and see its menu
+    // wrong: show menu
     if (loseEnergy()) return;
     menu.innerHTML = "<h2>" + station.name + "</h2>" + station.items.join("<br>") +
         "<p><b>Wrong station. -1 energy</b></p><small>click/tap to go back</small>";
@@ -83,17 +70,15 @@ function pickStation(station) {
     menuTime = performance.now();
 }
 
-// the gray "click and drag to look around" cover goes away when you click it
+// close hint
 lookHint.addEventListener("click", () => lookHint.classList.remove("on"));
 
-// close the menu (the short wait stops the same tap from closing it right away)
+// close menu
 menu.addEventListener("click", () => {
     if (performance.now() - menuTime > 400) menu.classList.remove("on");
 });
 
-// keep track of how far the mouse/finger moved since it went down
-const hall = document.getElementById("hall");
-let lastX, lastY;
+// track dragging
 hall.addEventListener("pointerdown", e => {
     dragAmount = 0;
     lastX = e.clientX;

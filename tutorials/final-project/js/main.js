@@ -1,21 +1,21 @@
-// The order of the whole game + the energy bar.
+// game flow
 
 const energyBar = document.getElementById("energy");
 
 let mode, energy, order;
 const timers = [];
 
-// ---------- helpers ----------
-
+// show screen
 function show(id) {
     document.querySelectorAll(".screen").forEach(screen => screen.classList.toggle("on", screen.id === id));
 }
 
-// like setTimeout, but it gets cancelled if the game ends
+// cancellable timeout
 function later(fn, ms) {
     timers.push(setTimeout(fn, ms));
 }
 
+// shuffle
 function shuffle(list) {
     const copy = [...list];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -25,15 +25,14 @@ function shuffle(list) {
     return copy;
 }
 
-// ---------- energy ----------
-
+// energy bar
 function drawEnergy() {
     let html = "<span>ENERGY</span>";
     for (let i = 0; i < mode.energy; i++) html += `<div class="seg ${i < energy ? "full" : ""}"></div>`;
     energyBar.innerHTML = html;
 }
 
-// takes 1 energy away. returns true if that was the last one (game over)
+// lose energy (true = game over)
 function loseEnergy() {
     energy--;
     drawEnergy();
@@ -45,6 +44,7 @@ function loseEnergy() {
     return true;
 }
 
+// stop all
 function stopEverything() {
     timers.forEach(clearTimeout);
     timers.length = 0;
@@ -53,8 +53,7 @@ function stopEverything() {
     dodgeOn = swipeOn = skillOn = hallOn = false;
 }
 
-// ---------- the game, in order ----------
-
+// start
 function startGame(name) {
     mode = MODES[name];
     energy = mode.energy;
@@ -62,22 +61,25 @@ function startGame(name) {
     walkToHall();
 }
 
+// walk to hall
 function walkToHall() {
     const people = [];
     for (let i = 0; i < HALL_PEOPLE; i++) people.push({ art: personArt });
     playDodge({ title: "Walk to the dining hall", cols: 3, tick: mode.tick3, things: people }, cardSwipe);
 }
 
+// swipe, then skill check
 function cardSwipe() {
     playSwipe(() => playSkill(() => lookForFood("main")));
 }
 
-// type is "main" first, then "dessert"
+// find station
 function lookForFood(type) {
     order = makeOrder(type);
     playHall(() => walkToStation(type));
 }
 
+// random order
 function makeOrder(type) {
     const choices = STATIONS.filter(station => station.type === type);
     const station = choices[Math.floor(Math.random() * choices.length)];
@@ -85,29 +87,32 @@ function makeOrder(type) {
     return { station: station, items: items, name: station.want || items.join(" + ") };
 }
 
+// walk to station
 function walkToStation(type) {
     const things = [];
     for (let i = 0; i < STATION_OBSTACLES; i++) things.push({ art: Math.random() < 0.5 ? personArt : tableArt });
     playDodge({ title: "Walk to " + order.station.name, cols: 2, tick: mode.tick2, things: things }, () => grabFood(type));
 }
 
+// grab food
 function grabFood(type) {
     const things = order.station.items.map(name => ({
         name: name,
-        art: art(name),   // your drawing from IMAGES, or nothing (then the name shows as text)
+        art: pic(name),
         needed: order.items.includes(name)
     }));
-    // main food is 3 wide and slower, dessert is 2 wide
     const cols = type === "main" ? 3 : 2;
     const speed = type === "main" ? mode.tickMain : mode.tick2;
     playDodge({ title: "Order at " + order.station.name, cols: cols, tick: speed, things: things, catching: true },
         () => playSkill(() => type === "main" ? lookForFood("dessert") : sitDown()));
 }
 
+// win
 function sitDown() {
     endScreen("You sat down to eat", "Energy left: " + energy + " / " + mode.energy, "Play again");
 }
 
+// end screen
 function endScreen(title, text, button) {
     document.getElementById("endTitle").textContent = title;
     document.getElementById("endText").textContent = text;
@@ -115,12 +120,12 @@ function endScreen(title, text, button) {
     show("end");
 }
 
-// ---------- buttons ----------
-
+// mode buttons
 document.querySelectorAll("#start .mode").forEach(button => {
     button.addEventListener("click", () => startGame(button.dataset.mode));
 });
 
+// play again
 document.getElementById("again").addEventListener("click", () => {
     energyBar.innerHTML = "";
     show("start");

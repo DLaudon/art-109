@@ -1,3 +1,4 @@
+/* page */
 body {
     margin: 0;
     background: #fff;
@@ -21,8 +22,7 @@ h2 {
     text-align: center;
 }
 
-/* ---------- energy bar ---------- */
-
+/* energy bar */
 #energy {
     position: fixed;
     top: 0;
@@ -52,13 +52,13 @@ h2 {
     background: #000;
 }
 
+/* hit flash */
 #energy.flash {
     background: #000;
     color: #fff;
 }
 
-/* ---------- screens (only the one with "on" shows) ---------- */
-
+/* screens */
 .screen {
     display: none;
     position: fixed;
@@ -76,7 +76,7 @@ h2 {
     display: flex;
 }
 
-/* the rounded bars on the start and end screens */
+/* buttons */
 .mode {
     width: min(80vw, 320px);
     padding: 18px;
@@ -90,9 +90,20 @@ h2 {
     cursor: pointer;
 }
 
-/* ---------- grid game ---------- */
+/* pixel art stays sharp */
+.cell,
+.cell>div,
+.mini,
+#reader,
+#card,
+#dialPic,
+#needlePic,
+#arrow {
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+}
 
-/* the grid games sit near the top of the screen instead of the middle */
+/* grid game */
 #dodge {
     justify-content: flex-start;
     padding-top: 8vh;
@@ -104,6 +115,7 @@ h2 {
     gap: 30px;
 }
 
+/* grid */
 #board {
     --cell: min(20vw, 9vh);
     display: grid;
@@ -111,43 +123,17 @@ h2 {
     gap: 3px;
 }
 
-.cell,
-.cell>div,
-.mini {
-    background-size: 100% 100%;
-}
-
-/* keeps small pixel drawings sharp when they get scaled up */
-.cell,
-.cell>div,
-.mini,
-#runner,
-.drawn {
-    image-rendering: pixelated;
-}
-
 .cell {
     position: relative;
 }
 
+/* sprite in a cell */
 .cell>div {
     position: absolute;
     inset: 0;
 }
 
-/* placeholder for food with no sprite yet: just the name */
-.cell>.label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 4px;
-    font-size: calc(var(--cell) * 0.17);
-    overflow-wrap: anywhere;
-}
-
-/* the "You need" box: a rounded box with a 2 x 2 grid of foods, the same size for every order.
-   --pic is how big each food picture is, and everything else in the box is sized from it */
+/* "You need" box */
 #order {
     --pic: 11vh;
     display: grid;
@@ -164,7 +150,7 @@ h2 {
     display: none;
 }
 
-/* "You need:" goes across the top of both columns */
+/* box title */
 #order b {
     grid-column: 1 / 3;
     margin-bottom: 6px;
@@ -172,17 +158,19 @@ h2 {
     line-height: 18px;
 }
 
-/* one slot per food. every slot is the same size, even the empty ones */
+/* food slot */
 .need {
     height: calc(var(--pic) * 1.66);
     overflow: hidden;
 }
 
+/* grabbed food */
 .need.got {
     opacity: 0.35;
     text-decoration: line-through;
 }
 
+/* food picture */
 .mini {
     display: block;
     width: var(--pic);
@@ -190,6 +178,7 @@ h2 {
     margin: 0 auto 2px;
 }
 
+/* messages */
 #dodgeMsg,
 #swipeMsg,
 #skillMsg {
@@ -199,7 +188,6 @@ h2 {
     font-size: 14px;
 }
 
-/* under the grid: the arrows + "press to start", then what just happened */
 #dodgeMsg {
     height: 50px;
     font-size: 17px;
@@ -207,7 +195,7 @@ h2 {
     line-height: 24px;
 }
 
-/* the left and right arrows above "press to start" */
+/* start arrows */
 #dodgeMsg .arrows {
     font-size: 34px;
 }
@@ -218,186 +206,94 @@ h2 {
     font-weight: bold;
 }
 
-/* ---------- card swipe ---------- */
-/* placeholders: your own card and reader drawings go in IMAGES in js/sprites.js */
-
+/* card reader (numbers match reader.png) */
 #reader {
+    position: relative;
     width: min(86vw, 440px);
-    padding: 14px;
-    border: 3px solid #000;
-    border-radius: 12px;
-    box-sizing: border-box;
-}
-
-#leds {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.led {
-    width: 18px;
-    height: 18px;
-    border: 2px solid #000;
-    border-radius: 50%;
-    background: #ddd;
-}
-
-#ledRed.on {
-    background: red;
-}
-
-#ledGreen.on {
-    background: limegreen;
-}
-
-#track {
-    position: relative;
-    height: 90px;
-    border-top: 3px solid #000;
-}
-
-#card {
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 120px;
-    height: 70px;
-    box-sizing: border-box;
-    border: 3px solid #000;
-    border-radius: 10px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: grab;
-    touch-action: none;
-}
-
-/* card with your own drawing: no placeholder border */
-#card.drawn {
-    border: none;
-    background-color: transparent;
-    background-size: 100% 100%;
-}
-
-/* card swipe with your own reader drawing.
-   the numbers are % of reader.png (88 x 32 pixels) so everything lines up at any screen size.
-   if you redraw the reader, change them to match the new drawing */
-#reader.drawn {
-    position: relative;
-    padding: 0;
-    border: none;
     aspect-ratio: 88 / 32;
-    background-size: 100% 100%;
 }
 
-#reader.drawn #leds {
-    margin: 0;
-}
-
-/* the lights sit right on top of the ones in the drawing and only show when they turn on */
-#reader.drawn .led {
+/* lights */
+.led {
     position: absolute;
     top: 18.75%;
     width: 3.41%;
     height: 9.375%;
-    border: none;
-    border-radius: 0;
-    background: transparent;
 }
 
-#reader.drawn #ledRed {
+#ledRed {
     left: 71.59%;
 }
 
-#reader.drawn #ledGreen {
+#ledGreen {
     left: 79.55%;
 }
 
-#reader.drawn #ledRed.on {
+#ledRed.on {
     background: #ff3b3b;
     box-shadow: 0 0 10px 5px #ff3b3b;
 }
 
-#reader.drawn #ledGreen.on {
+#ledGreen.on {
     background: #3bff7a;
     box-shadow: 0 0 10px 5px #3bff7a;
 }
 
-/* the card slides along the bottom part of the reader, under the slot line */
-#reader.drawn #track {
+/* card path */
+#track {
     position: absolute;
     left: 6.82%;
     right: 7.95%;
     top: 43.75%;
     height: 43.75%;
-    border: none;
 }
 
-#reader.drawn #card.drawn {
+/* card */
+#card {
+    position: absolute;
+    left: 0;
     top: 0;
     height: 100%;
-    width: auto;
     aspect-ratio: 24 / 14;
+    cursor: grab;
+    touch-action: none;
 }
 
-/* ---------- skill check ---------- */
-
+/* skill check dial */
 #dialBox {
     position: relative;
     width: min(60vw, 40vh);
     height: min(60vw, 40vh);
 }
 
-#dial {
-    width: 100%;
-    height: 100%;
-}
-
-/* your own dial and needle drawings sit on top of each other and fill the box */
+/* dial + needle */
 #dialPic,
 #needlePic {
-    display: none;
     position: absolute;
     inset: 0;
-    background-size: 100% 100%;
-    image-rendering: pixelated;
 }
 
-#dialBox.drawn #dial {
-    display: none;
-}
-
-/* the arrow that points at the zone. js/skill.js moves it next to the zone.
-   the picture below is the built-in arrow, used when there is no "arrow" drawing */
+/* arrow */
 #arrow {
     position: absolute;
-    aspect-ratio: 2 / 1;   /* the width comes from ARROW_WIDTH in js/skill.js */
-    background-size: 100% 100%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath d='M0 10h33V3l19 11-19 11v-7H0z'/%3E%3C/svg%3E");
-    image-rendering: pixelated;
+    aspect-ratio: 2 / 1;
     pointer-events: none;
 }
 
-#dialBox.drawn #dialPic,
-#dialBox.drawn #needlePic {
-    display: block;
-}
-
+/* runner (8 frames in a strip) */
 #runner {
     position: absolute;
     top: 10vh;
     left: -80vh;
     width: 70vh;
     height: 70vh;
-    background-size: 100% 100%;
+    background-size: 800% 100%;
     pointer-events: none;
 }
 
+/* cross + animate */
 #runner.run {
-    animation: cross 0.4s linear;
+    animation: cross 0.6s linear, frames 0.48s steps(8) 0.06s infinite;
 }
 
 @keyframes cross {
@@ -410,21 +306,6 @@ h2 {
     }
 }
 
-/* animated runner: the picture is a strip of 8 frames side by side.
-   the box only shows one frame at a time, and the strip keeps sliding one frame over while he crosses.
-   0.6s = how long he takes to cross, 0.48s = how long one loop of the 8 frames takes (60ms a frame),
-   0.06s = a short wait so frame 1 is the one showing as he comes on screen.
-   if you change the number of frames, change the three 8s: 800% here, steps(8), and -560vh (8 x 70vh) */
-#runner.animated {
-    background-size: 800% 100%;
-    background-position: 0 0;
-    image-rendering: auto;
-}
-
-#runner.animated.run {
-    animation: cross 0.6s linear, frames 0.48s steps(8) 0.06s infinite;
-}
-
 @keyframes frames {
     from {
         background-position-x: 0;
@@ -435,8 +316,7 @@ h2 {
     }
 }
 
-/* ---------- dining hall ---------- */
-
+/* dining hall */
 #hall,
 #hall * {
     touch-action: none;
@@ -449,6 +329,7 @@ h2 {
     height: 100%;
 }
 
+/* "You want" text */
 #want {
     position: absolute;
     top: 10px;
@@ -459,13 +340,14 @@ h2 {
     pointer-events: none;
 }
 
+/* "Find It" */
 #want .find {
     font-size: 38px;
     font-weight: bold;
-    line-height: 30px;   /* tight, so the space above and below the line can be made equal */
+    line-height: 30px;
 }
 
-/* the thin line under "Find It", with the same space above it and below it */
+/* line under it */
 #want .findLine {
     width: 170px;
     height: 2px;
@@ -473,7 +355,7 @@ h2 {
     background: #000;
 }
 
-/* gray cover over the hall with the "click and drag" hint */
+/* gray hint cover */
 #lookHint {
     display: none;
     position: absolute;
@@ -492,6 +374,7 @@ h2 {
     display: flex;
 }
 
+/* wrong station menu */
 #menu {
     display: none;
     position: absolute;
@@ -509,11 +392,12 @@ h2 {
     display: flex;
 }
 
+/* hidden station images */
 #pics {
     display: none;
 }
 
-/* phone: everything a little smaller so the grid and the "You need" box fit side by side */
+/* phone sizes */
 @media (max-width: 600px) {
     #dodgeRow {
         gap: 8px;
@@ -527,7 +411,6 @@ h2 {
         --pic: 14vw;
     }
 
-    /* smaller dial so the big arrow has room beside it */
     #dialBox {
         width: 44vw;
         height: 44vw;
